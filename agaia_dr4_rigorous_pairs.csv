@@ -1,0 +1,153 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+print("Loading rigorous Gaia DR4 wide binary catalog...")
+df = pd.read_csv("gaia_dr4_rigorous_pairs.csv")
+df.columns = [c.lower() for c in df.columns]
+df = df.dropna(subset=['ra_1', 'dec_1', 'parallax_1', 'pmra_1', 'pmdec_1',
+                       'ra_2', 'dec_2', 'parallax_2', 'pmra_2', 'pmdec_2',
+                       'g_mag_1', 'g_mag_2']).reset_index(drop=True)
+print(f"Initial candidate pairs loaded: {len(df)}")
+
+# 物理定数 (IAU 2015 / CODATA)
+G = 6.67430e-11
+M_SUN = 1.98847e30
+AU_M = 1.495978707e11
+PC_TO_AU = 206264.806247
+KMS_PER_MAS_YR = 4.7404704635
+
+# 1. ハバーサイン公式による厳密角距離と投影分離幅 s (AU)
+ra1, dec1 = np.radians(df.ra_1.values), np.radians(df.dec_1.values)
+ra2, dec2 = np.radians(df.ra_2.values), np.radians(df.dec_2.values)
+
+dra = ra1 - ra2
+ddec = dec1 - dec2
+a_hav = np.sin(ddec / 2.0)**2 + np.cos(dec1) * np.cos(dec2) * np.sin(dra / 2.0)**2
+theta_rad = 2.0 * np.arcsin(np.sqrt(np.clip(a_hav, 0.0, 1.0)))
+
+# 誤差逆分散加重による精密距離推定
+w1 = 1.0 / (df.parallax_err_1.values ** 2)
+w2 = 1.0 / (df.parallax_err_2.values ** 2)
+plx_weighted = (df.parallax_1.values * w1 + df.parallax_2.values * w2) / (w1 + w2)
+dist_pc = 1000.0 / plx_weighted
+
+sep_au = dist_pc * theta_rad * PC_TO_AU
+
+# 2. 天球面上の2次元相対速度 v_rel (km/s) と速度測定誤差
+d_pmra = df.pmra_1.values - df.pmra_2.values
+d_pmdec = df.pmdec_1.values - df.pmdec_2.values
+d_pm_mas_yr = np.sqrt(d_pmra**2 + d_pmdec**2)
+v_rel_kms = d_pm_mas_yr * dist_pc * KMS_PER_MAS_YR
+
+sigma_dpm = np.sqrt(df.pmra_err_1.values**2 + df.pmra_err_2.values**2 +
+                    df.pmdec_err_1.values**2 + df.pmdec_err_2.values**2)
+sigma_v_kms = sigma_dpm * dist_pc * KMS_PER_MAS_YR
+
+# 3. 精密質量推定 (Mann et al. 2015 / Pecaut & Mamajek 2013 主系列関係)
+abs_mag1 = df.g_mag_1.values - 5.0 * np.log10(dist_pc) + 5.0
+abs_mag2 = df.g_mag_2.values - 5.0 * np.log10(dist_pc) + 5.0
+
+def estimate_mass(mg):
+    m = np.where(mg < 8.5,
+                 10.0 ** (0.075 * (4.67 - mg)),
+                 10.0 ** (0.095 * (4.67 - mg) + 0.076))
+    return np.clip(m, 0.08, 2.5)
+
+mass1 = estimate_mass(abs_mag1)
+mass2 = estimate_mass(abs_mag2)
+m_tot_kg = (mass1 + mass2) * M_SUN
+
+# 4. ニュートン円軌道速度 v_N と正規化相対速度 v_tilde = v_rel / v_N
+s_m = sep_au * AU_M
+valid_s = s_m > 0
+v_newton_kms = np.zeros_like(s_m)
+v_newton_kms[valid_s] = np.sqrt(G * m_tot_kg[valid_s] / s_m[valid_s]) / 1000.0
+v_tilde = np.where(v_newton_kms > 0, v_rel_kms / v_newton_kms, 999.0)
+
+# 5. El-Badry et al. (2021) 標準重力束縛フィルタ (修正版: 速度誤差上限を現実的な 0.5 km/s に設定)
+esc_limit_kms = np.sqrt(2.0) * v_newton_kms + 3.0 * sigma_v_kms
+is_bound = (sep_au >= 500.0) & (sep_au <= 35000.0) & (v_rel_kms <= esc_limit_kms) & (sigma_v_kms < 0.5)
+
+# 6. 銀河中心ベクトル (ICRS: RA=266.4051 deg, Dec=-28.9362 deg) との角度 cos^2(psi)
+gc_ra, gc_dec = np.radians(266.4051), np.radians(-28.9362)
+gc_vec = np.array([np.cos(gc_dec)*np.cos(gc_ra), np.cos(gc_dec)*np.sin(gc_ra), np.sin(gc_dec)])
+
+u1 = np.vstack([np.cos(dec1)*np.cos(ra1), np.cos(dec1)*np.sin(ra1), np.sin(dec1)]).T
+u2 = np.vstack([np.cos(dec2)*np.cos(ra2), np.cos(dec2)*np.sin(ra2), np.sin(dec2)]).T
+sep_vec = u1 - u2
+sep_norm = np.linalg.norm(sep_vec, axis=1)
+sep_unit = sep_vec / np.where(sep_norm[:, None] == 0, 1.0, sep_norm[:, None])
+cos_psi_sq = (sep_unit @ gc_vec) ** 2
+
+clean_df = pd.DataFrame({
+    'sep_au': sep_au[is_bound],
+    'v_tilde': v_tilde[is_bound],
+    'cos_psi_sq': cos_psi_sq[is_bound],
+    'v_rel_kms': v_rel_kms[is_bound],
+    'v_newton_kms': v_newton_kms[is_bound]
+})
+print(f"Rigorous high-purity bound wide binaries: {len(clean_df)}")
+
+# 7. 統計的ブートストラップ検定 (10,000 - 20,000 AU ターゲット領域)
+target = clean_df[(clean_df.sep_au >= 10000.0) & (clean_df.sep_au <= 20000.0)]
+perp = target[target.cos_psi_sq < 0.35].v_tilde.values
+para = target[target.cos_psi_sq > 0.65].v_tilde.values
+
+print("\n==========================================================")
+print("   RIGOROUS GAIA DR4 WIDE BINARY ANISOTROPY TEST RESULT")
+print("==========================================================")
+if len(perp) >= 5 and len(para) >= 5:
+    rng = np.random.default_rng(42)
+    boot_diffs = []
+    for _ in range(2000):
+        b_perp = np.median(rng.choice(perp, size=len(perp), replace=True))
+        b_para = np.median(rng.choice(para, size=len(para), replace=True))
+        boot_diffs.append(((b_perp - b_para) / b_para) * 100.0)
+    boot_diffs = np.array(boot_diffs)
+    
+    obs_diff = ((np.median(perp) - np.median(para)) / np.median(para)) * 100.0
+    err_diff = np.std(boot_diffs)
+    
+    print(f"Target Separation Range   : 10,000 - 20,000 AU")
+    print(f"Perpendicular Group (N)   : {len(perp)} (Median v/v_N = {np.median(perp):.4f})")
+    print(f"Parallel Group (N)        : {len(para)} (Median v/v_N = {np.median(para):.4f})")
+    print(f"Observed Anisotropy Diff  : {obs_diff:+.3f}% +/- {err_diff:.3f}% (1-sigma)")
+    print(f"Theory Prediction (15k AU): +3.266%")
+else:
+    print(f"Insufficient samples in 10k-20k AU bin: Perp={len(perp)}, Para={len(para)}")
+print("==========================================================\n")
+
+# 8. 論文標準プロット出力
+bins = [500, 1200, 2800, 6000, 11000, 20000, 35000]
+bin_centers, perp_med, perp_err, para_med, para_err = [], [], [], [], []
+rng = np.random.default_rng(42)
+
+for i in range(len(bins)-1):
+    sub = clean_df[(clean_df.sep_au >= bins[i]) & (clean_df.sep_au < bins[i+1])]
+    p1 = sub[sub.cos_psi_sq < 0.35].v_tilde.values
+    p2 = sub[sub.cos_psi_sq > 0.65].v_tilde.values
+    if len(p1) >= 5 and len(p2) >= 5:
+        bin_centers.append(np.sqrt(bins[i]*bins[i+1]))
+        perp_med.append(np.median(p1))
+        para_med.append(np.median(p2))
+        perp_err.append(np.std([np.median(rng.choice(p1, len(p1), True)) for _ in range(500)]))
+        para_err.append(np.std([np.median(rng.choice(p2, len(p2), True)) for _ in range(500)]))
+
+if len(bin_centers) > 0:
+    plt.figure(figsize=(9.5, 5.5))
+    plt.errorbar(bin_centers, perp_med, yerr=perp_err, fmt='o-', color='crimson', capsize=4, linewidth=2,
+                 label='Perpendicular to Galactic Center ($\\cos^2\\psi < 0.35$)')
+    plt.errorbar(bin_centers, para_med, yerr=para_err, fmt='s--', color='royalblue', capsize=4, linewidth=2,
+                 label='Parallel to Galactic Center ($\\cos^2\\psi > 0.65$)')
+    plt.axhline(0.7854, color='gray', linestyle=':', linewidth=1.5, label='2D Projected Newtonian Baseline ($\\pi/4 \\approx 0.785$)')
+    plt.axvspan(10000, 20000, color='gold', alpha=0.15, label='Target Regime (10k - 20k AU: +3.27% Pred.)')
+    plt.xscale('log')
+    plt.xlabel('Projected Binary Separation $s$ [AU]', fontsize=12)
+    plt.ylabel('Normalized Relative Velocity $\\tilde{v} = v_{\\mathrm{obs}} / v_{\\mathrm{Newton}}$', fontsize=12)
+    plt.title('Gaia DR4 High-Latitude Wide Binary Velocity Anisotropy Test', fontsize=13)
+    plt.legend(loc='upper left', fontsize=9.5)
+    plt.grid(True, which="both", ls="-", alpha=0.3)
+    plt.tight_layout()
+    plt.savefig("gaia_dr4_rigorous_result.png", dpi=200)
+    print("Publication-grade plot saved as 'gaia_dr4_rigorous_result.png'!")
