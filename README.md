@@ -1,5 +1,6 @@
 # Testing Computational Complexity Gravity (CCG) against Gaia DR4 Ultra-Wide Binaries
 
+[![DOI](https://zenodo.org/badge/github/1491402307.svg)](https://doi.org/10.5281/zenodo.25059221)
 [![Data](https://shields.io)](https://esa.int)
 [![Significance](https://shields.io)](#key-results)
 [![License: MIT](https://shields.io)](LICENSE)
