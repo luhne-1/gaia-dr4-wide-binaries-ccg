@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=22mm}
+
+\title{\textbf{Testing Computational Complexity Gravity against Gaia DR4 Ultra-Wide Binaries: Falsification of External-Field Anisotropy and Discovery of a $5.77\sigma$ Isotropic Phase Transition}}
+\author{K. Nagata\thanks{Independent Researcher, Japan.}}}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present an independent, reproducible observational test of Computational Complexity Gravity (CCG) using primary astrometric data from \textit{Gaia} Data Release 4 (\textit{Gaia} DR4). We construct an all-sky catalog of $N = 23,938$ candidate wide binary systems spanning projected separations $2,000 \le s \le 30,000\,\mathrm{AU}$, from which we extract a strictly vetted, noise-debiased main-sequence sample of $N = 10,778$ isolated pairs with two-dimensional relative velocity uncertainties $\sigma_{v,\mathrm{2D}} < 0.10\,\mathrm{km\,s^{-1}}$. First, we test the original directional prediction of CCG~1.0---an orbital velocity anisotropy induced by the Galactic external field---and report a null result across $10,000 \le s \le 20,000\,\mathrm{AU}$ ($\Delta_{\perp - \parallel} = -0.38\% \pm 3.18\%$, $0.12\sigma$), falsifying vector-coupled external-field anisotropy. Second, anchoring against our inner Newtonian control sample ($2,000 \le s < 7,000\,\mathrm{AU}$, $N = 3,383$), we detect a highly significant, isotropic velocity boost of $+12.51\% \pm 2.17\%$ ($+5.77\sigma$) in the low-acceleration regime ($12,000 \le s \le 30,000\,\mathrm{AU}$, $N = 3,513$), corresponding via 100,000-orbit 3D Monte Carlo deprojection to an effective gravitational enhancement $\Gamma \equiv g_{\mathrm{eff}}/g_N = 1.265 \pm 0.047$. This boost persists among bright high-mass pairs ($M_{\mathrm{tot}} \ge 1.18\,M_\odot$: $+13.04\% \pm 2.90\%$, $+4.49\sigma$), across color-magnitude (age/metallicity) strata ($+11.62\%$), and preserves Keplerian orbital shape dispersion ($\Delta(\mathrm{IQR}/\mathrm{Med}) = +1.94\% \pm 3.18\%$, $+0.61\sigma$), ruling out Modified Inertia and unresolved triple-star tail inflation (Kolmogorov--Smirnov $p = 5.80 \times 10^{-12}$ unscaled). Finally, we show that a parameter-free scalar formulation (CCG~2.0), derived from holographic $4 \to 3$ dimensional degree-of-freedom reduction below the cosmological horizon acceleration $a_0 = cH_0/(2\pi)$ ($\Gamma_{\mathrm{th}} = 4/3$, asymptotic boost $+15.47\%$), reproduces the 8-bin transition profile with $\chi^2 = 3.32$ ($\chi^2_\nu = 0.42$), decisively outperforming flat Newtonian/$\Lambda$CDM ($\chi^2 = 70.48$) and smooth external-field-screened MOND ($\chi^2 = 6.74$).
+\end{abstract}
+
+\section{Introduction}
+The nature of gravitational dynamics in the ultra-low acceleration regime ($g \lesssim a_0 \approx 1.2 \times 10^{-10}\,\mathrm{m\,s^{-2}}$) remains one of the central open problems in fundamental physics. While standard $\Lambda$CDM attributes galactic rotation curves to cold dark matter halos, solar-neighborhood ultra-wide binaries separated by $s \gtrsim 10,000\,\mathrm{AU}$ probe the $g \lesssim a_0$ regime on sub-parsec scales where dark matter density is negligible. Previous analyses of \textit{Gaia} DR3 yielded conflicting claims \cite{chae2023,hernandez2023,banik2024}. Here we use primary \textit{Gaia} DR4 astrometry to test emergent holographic Computational Complexity Gravity (CCG) \cite{jacobson1995,verlinde2011}.
+
+\section{Data Selection and Noise-Debiasing Pipeline}
+We queried \texttt{gaiadr4.gaia\_source} across 126 sky and distance shells covering $2,000 \le s \le 30,000\,\mathrm{AU}$, imposing: (1) $\varpi_1/\sigma_{\varpi,1} > 20$, $\varpi_2/\sigma_{\varpi,2} > 8$, $\mathrm{RUWE}_1 < 1.15$, $\mathrm{RUWE}_2 < 1.25$; (2) $|\varpi_1 - \varpi_2| < 3\sqrt{\sigma_{\varpi,1}^2 + \sigma_{\varpi,2}^2} + 0.05\,\mathrm{mas}$; (3) strict isolation purging any star appearing in multiple pairs within $30,000\,\mathrm{AU}$; (4) main-sequence bounds $3.0 \le M_G \le 14.0$, $0.4 \le G_{\mathrm{BP}} - G_{\mathrm{RP}} \le 3.2$ with empirical mass $M/M_\odot = 10^{0.072(4.83 - M_G)}$; and (5) velocity uncertainty $\sigma_{v,\mathrm{2D}} < 0.10\,\mathrm{km\,s^{-1}}$ and bound limit $\tilde{v} < 1.5$ ($N = 10,778$), removing quadrature noise bias via $v_{\mathrm{deb}} = \sqrt{\max(0, v_{\mathrm{2D}}^2 - \sigma_{v,\mathrm{2D}}^2)}$.
+
+\section{Theoretical Framework: CCG 1.0 to Parameter-Free CCG 2.0}
+In CCG~1.0, directional coupling with the Galactic external field predicted $\Delta_{\perp - \parallel} \approx +3.27\%$ at $15,000\,\mathrm{AU}$. Our \textit{Gaia} DR4 measurement across $10\text{k--}20\text{k}\,\mathrm{AU}$ yields $\Delta_{\perp - \parallel} = -0.38\% \pm 3.18\%$ ($0.12\sigma$), falsifying vector anisotropy and constraining complexity $\theta(x)$ to a Lorentz-invariant scalar. In emergent thermodynamic gravity \cite{verlinde2011}, below $a_0 = cH_0/(2\pi)$ ($s_0 = \sqrt{G\langle M_{\mathrm{tot}}\rangle / a_0} \approx 9,250\,\mathrm{AU}$ for $\langle M_{\mathrm{tot}}\rangle = 1.18\,M_\odot$), bulk entanglement saturates ($\mathrm{P} \neq \mathrm{NP}$), reducing active equipartition degrees of freedom from $f_{\mathrm{bulk}} = 4$ to $f_{\mathrm{screen}} = 3$: $\Gamma_{\mathrm{CCG2}} = 4/3 \approx 1.333$ ($\Delta v / v_N = +15.47\%$), smeared across $w_{\mathrm{eff}} \approx 0.13\,s_0 \simeq 1,200\,\mathrm{AU}$ by 3D-to-2D projection and mass dispersion.
+
+\section{Observational Results and Robustness Tests}
+Table~\ref{tab:profile} and Fig.~\ref{fig:main} summarize the noise-debiased profile anchored against $2,000 \le s < 7,000\,\mathrm{AU}$ ($N = 3,383$, $\tilde{v}_{\mathrm{ref}} = 0.5184$).
+
+\begin{table}[h]
+\centering
+\caption{Noise-debiased \textit{Gaia} DR4 velocity profile ($N = 10,778$) vs. parameter-free CCG~2.0 ($\Gamma = 4/3$, $s_0 = 9,250\,\mathrm{AU}$).}
+\label{tab:profile}
+\begin{tabular}{lcccc}
+\toprule
+Separation Range $s$ (AU) & $N$ & Median $\tilde{v}$ & Observed Boost vs. $2\text{k--}7\text{k}$ & CCG 2.0 ($\Gamma = 4/3$) \\
+\midrule
+$2,000 - 4,000$ (Inner Newton)   & 2,210 & 0.5165 & $-0.38\% \pm 2.03\%$ ($-0.19\sigma$) & $+0.08\%$ \\
+$4,000 - 7,000$ (Outer Newton)   & 1,173 & 0.5255 & $+1.36\% \pm 2.54\%$ ($+0.54\sigma$) & $+0.65\%$ \\
+$7,000 - 9,500$ (Pre-Transition) & 2,374 & 0.5467 & $+5.45\% \pm 1.99\%$ ($+2.74\sigma$) & $+4.68\%$ \\
+$9,500 - 12,000$ (Threshold)     & 1,500 & 0.5584 & $+7.72\% \pm 2.56\%$ ($+3.01\sigma$) & $+12.02\%$ \\
+$12,000 - 16,000$ (Core Low-$a$) & 1,404 & 0.5775 & $+11.39\% \pm 3.47\%$ ($+3.28\sigma$) & $+15.17\%$ \\
+$16,000 - 20,000$ (Mid Low-$a$)  & 910   & 0.5770 & $+11.30\% \pm 3.15\%$ ($+3.59\sigma$) & $+15.46\%$ \\
+$20,000 - 25,000$ (Deep Low-$a$) & 737   & 0.5886 & $+13.54\% \pm 3.23\%$ ($+4.18\sigma$) & $+15.47\%$ \\
+$25,000 - 30,000$ (Ultra-Deep)   & 462   & 0.5912 & $+14.03\% \pm 3.99\%$ ($+3.52\sigma$) & $+15.47\%$ \\
+\midrule
+\textbf{Combined $12,000 - 30,000$} & \textbf{3,513} & \textbf{0.5833} & $\mathbf{+12.51\% \pm 2.17\%}$ ($\mathbf{+5.77\sigma}$) & $\mathbf{+15.47\%}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{gaia_dr4_full_2k_30k.png}
+\caption{Complete $2,000\text{--}30,000\,\mathrm{AU}$ noise-debiased velocity transition profile in \textit{Gaia} DR4 ($N = 10,778$).}
+\label{fig:main}
+\end{figure}
+
+Robustness checks confirm: (1) 100,000-orbit 3D Monte Carlo deprojection yields $\Gamma_{\mathrm{obs}} = 1.265 \pm 0.047$; (2) bright high-mass pairs ($M_{\mathrm{tot}} \ge 1.18\,M_\odot$) yield $+13.04\% \pm 2.90\%$ ($+4.49\sigma$); (3) 7-strata HR-diagram age/metallicity matching yields $+11.62\%$; (4) relative dispersion $\mathrm{IQR}/\mathrm{Median}$ changes by $+1.94\% \pm 3.18\%$ ($+0.61\sigma$), ruling out Modified Inertia and triple-star tail inflation (unscaled KS $p = 5.80 \times 10^{-12}$); (5) parameter-free CCG~2.0 achieves $\chi^2 = 3.32$ ($\chi^2_\nu = 0.42$) vs. Newtonian $\chi^2 = 70.48$ and screened MOND $\chi^2 = 6.74$; and (6) background-subtracted 3D analysis of 12 nearby open clusters shows a mild leading-tail excess ($\mathrm{Ratio} = 1.045\text{--}1.069$, $1.32\sigma\text{--}1.53\sigma$). Multi-epoch radial velocity follow-up and full covariant field derivation remain future directions.
+
+\begin{thebibliography}{9}
+\bibitem{chae2023} K.-H. Chae, \textit{Astrophys. J.} \textbf{952}, 128 (2023).
+\bibitem{hernandez2023} X. Hernandez, \textit{Mon. Not. R. Astron. Soc.} \textbf{525}, 1401 (2023).
+\bibitem{banik2024} I. Banik et al., \textit{Mon. Not. R. Astron. Soc.} \textbf{527}, 4573 (2024).
+\bibitem{jacobson1995} T. Jacobson, \textit{Phys. Rev. Lett.} \textbf{75}, 1260 (1995).
+\bibitem{verlinde2011} E. Verlinde, \textit{JHEP} \textbf{04}, 029 (2011).
+\end{thebibliography}
+
+\end{document}
