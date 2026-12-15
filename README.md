@@ -2,10 +2,9 @@
 
 Author: K. Nagata | Zenodo Concept DOI: 10.5281/zenodo.25059222
 
-## Revision Note (v1.0.0 -> v1.1.0)
-- Completed all 102 download chunks (79,295 raw rows -> 78,346 deduplicated pairs after removing 796/800 cross-file duplicates; N = 12,010 vetted pairs).
-- Full sample (2k-30k AU): 12k-30k boost = +12.28% +- 1.95% (+6.31 sigma); Chi2: Newton = 85.72, Screened MOND = 7.60, CCG 2.0 = 7.66.
-- Same-volume control (50-150 pc, N = 4,568, N_low = 629): boost = +9.84% +- 3.86% (+2.55 sigma).
-- Added systematic audits: 5.5-yr Gaia baseline-averaged triples (-1.92% to +1.51% under Newton), eccentricity gradients (-0.96% to -4.86%), isotropic background subtraction (+9.89%), and empirical main-sequence ridge (+10.83%).
+- Merged 399 CSV files (163,266 raw -> 81,480 deduplicated; N = 12,194 vetted pairs).
+- Full sample: boost = +12.90% +- 2.07% (+6.24 sigma); Chi2: Newton = 96.37, MOND = 7.97, CCG 2.0 = 6.22.
+- Same-volume (50--150 pc, N = 4,582, N_low = 686): boost = +11.86% +- 3.74% (+3.17 sigma), KS p = 0.579; Chi2: Newton = 24.24, MOND = 11.43, CCG 2.0 = 8.51.
+- Audits: 5.5-yr triples (-1.92% to +1.51%), eccentricity (-0.96% to -4.86%), background subtraction (+9.89% / +6.85%), MS ridge (+10.83% / +9.85%).
 
 Run: `python reproduce_paper1.py`
