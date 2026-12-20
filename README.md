@@ -1,10 +1,30 @@
-# Paper I (v1.1.0): Gaia DR4 Ultra-Wide Binaries & Scalar CCG 2.0
+# CCG 2.0 Paper I: Testing Computational Complexity Gravity against Gaia DR4 Ultra-Wide Binaries [v1.1.0]
 
-Author: K. Nagata | Zenodo Concept DOI: 10.5281/zenodo.25059222
+Official reproducibility repository for Paper I (v1.1.0) (K. Nagata, 2026).
+Official Zenodo DOI: 10.5281/zenodo.25240680
 
-- Merged 399 CSV files (163,266 raw -> 81,480 deduplicated; N = 12,194 vetted pairs).
-- Full sample: boost = +12.90% +- 2.07% (+6.24 sigma); Chi2: Newton = 96.37, MOND = 7.97, CCG 2.0 = 6.22.
-- Same-volume (50--150 pc, N = 4,582, N_low = 686): boost = +11.86% +- 3.74% (+3.17 sigma), KS p = 0.579; Chi2: Newton = 24.24, MOND = 11.43, CCG 2.0 = 8.51.
-- Audits: 5.5-yr triples (-1.92% to +1.51%), eccentricity (-0.96% to -4.86%), background subtraction (+9.89% / +6.85%), MS ridge (+10.83% / +9.85%).
+## Overview & Key Empirical Findings
 
-Run: `python reproduce_paper1.py`
+This repository archives the astrometric pipeline and statistical audit scripts testing bounded scalar Computational Complexity Gravity 2.0 (CCG 2.0) against isolated Gaia DR4 ultra-wide binary stars.
+• Sample Construction: Combined 399 raw catalog slices (163,266 initial pairs reduced to 81,480 unique candidates, yielding 12,194 vetted isolated binaries).
+• Isotropic Phase Transition (\(\Gamma_{\mathrm{th}} = 4/3\)): Across the full vetted sample, orbital velocities exhibit an isotropic boost of \(+12.90\% \pm 2.07\%\) (\(+6.24\sigma\)) below \(a_{0}\), strongly favoring CCG 2.0 (\(\chi^2 = 6.22\)) and MOND (\(\chi^2 = 7.97\)) over Newtonian gravity (\(\chi^2 = 96.37\)).
+• Same-Volume Distance Control (\(50\text{--}150\;\mathrm{pc}\)): Within a volume-limited shell (\(N = 4,582\) total; \(686\) low-acceleration pairs), the velocity boost persists at \(+11.86\% \pm 3.74\%\) (\(+3.17\sigma\), KS \(p = 0.579\)), achieving \(\chi^2 = 8.51\) compared to \(24.24\) for Newton.
+• Systematic Audits: Controls for unresolved 5.5-year triples, orbital eccentricity, background subtraction, and main-sequence ridge selection confirm the robustness of the low-acceleration excess.
+
+## Visual Verification
+
+• Figure 1: Normalized orbital velocity ratio across projected separations from \(2,000\) to \(30,000\;\mathrm{AU}\).
+• Figure 2: Same-volume (\(50\text{--}150\;\mathrm{pc}\)) comparison confirming distance-independent gravitational enhancement.
+
+## Reproducibility
+
+1. Install required packages: pip install numpy pandas scipy matplotlib
+2. Run the primary verification script: python reproduce_paper1.py
+
+## CCG 2.0 Series Overview
+
+1. Paper I (Gaia DR4): 10.5281/zenodo.25240680
+2. Paper II (JWST High-\(z\)): 10.5281/zenodo.25129480
+3. Paper III (SPARC Halos): 10.5281/zenodo.25293044
+4. Paper IV (Statistical Mechanics): 10.5281/zenodo.25332629
+5. Paper V (CMB Boltzmann): 10.5281/zenodo.25412851
