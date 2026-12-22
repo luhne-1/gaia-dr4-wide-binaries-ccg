@@ -23,8 +23,8 @@ This repository archives the astrometric pipeline and statistical audit scripts 
 
 ## CCG 2.0 Series Overview
 
-1. Paper I (Gaia DR4): 10.5281/zenodo.25240680
-2. Paper II (JWST High-$z$): 10.5281/zenodo.25129480
-3. Paper III (SPARC Halos): 10.5281/zenodo.25446297
-4. Paper IV (Statistical Mechanics): 10.5281/zenodo.25451469
-5. Paper V (CMB Boltzmann): 10.5281/zenodo.25436594
+1. Paper I (Gaia DR4, v1.1.0): 10.5281/zenodo.25240680
+2. Paper II (JWST High-$z$, v1.1.0): 10.5281/zenodo.25129480
+3. Paper III (SPARC Halos, v1.2.0): 10.5281/zenodo.25446297
+4. Paper IV (Statistical Mechanics, v1.3.0): 10.5281/zenodo.25523350
+5. Paper V (CMB Boltzmann, v1.1.0): 10.5281/zenodo.25436594
