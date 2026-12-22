@@ -28,3 +28,7 @@ This repository archives the astrometric pipeline and statistical audit scripts 
 3. Paper III (SPARC Halos, v1.2.0): 10.5281/zenodo.25446297
 4. Paper IV (Statistical Mechanics, v1.3.0): 10.5281/zenodo.25523350
 5. Paper V (CMB Boltzmann, v1.1.0): 10.5281/zenodo.25436594
+
+## AI Assistance & Transparency Disclosure
+
+This research series, including the theoretical formulations, LaTeX manuscripts, and Python/C verification pipelines, was developed through an iterative human–AI collaborative workflow using Large Language Models (LLMs). The human author conceived the core conceptual direction, guided the multi-scale verification strategy, and executed the data analysis pipelines, while AI tools assisted in mathematical derivation, CLASS Boltzmann code implementation, and manuscript drafting. All data, scripts, and reproduction pipelines are openly provided here for independent verification and exploration by the community.
