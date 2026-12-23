@@ -26,7 +26,7 @@ This repository archives the astrometric pipeline and statistical audit scripts 
 1. Paper I (Gaia DR4, v1.1.0): 10.5281/zenodo.25240680
 2. Paper II (JWST High-$z$, v1.1.0): 10.5281/zenodo.25129480
 3. Paper III (SPARC Halos, v1.2.0): 10.5281/zenodo.25446297
-4. Paper IV (Statistical Mechanics, v1.3.0): 10.5281/zenodo.25332628
+4. Paper IV (Statistical Mechanics, v1.4.1): 10.5281/zenodo.25332628
 5. Paper V (CMB Boltzmann, v1.1.0): 10.5281/zenodo.25436594
 
 ## AI Assistance & Transparency Disclosure
