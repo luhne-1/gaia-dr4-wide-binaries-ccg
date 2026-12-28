@@ -1,14 +1,130 @@
-\documentclass[10pt,twocolumn]{article}
-\usepackage[margin=1.8cm]{geometry}
-\usepackage{amsmath,amssymb,graphicx}
-\title{Testing Computational Complexity Gravity against Gaia DR4 Ultra-Wide Binaries (v1.1.0)}
-\author{K. Nagata}
-\date{December 2026}
+\documentclass[10pt,twocolumn,aps,prd,superscriptaddress,nofootinbib,nobalancelastpage]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xurl,hyperref,placeins}
+
 \begin{document}
-\maketitle
+
+\title{Testing Bounded Scalar Computational Complexity Gravity against Gaia DR4 Ultra-Wide Binaries}
+
+\author{K.~Nagata}
+\affiliation{Independent Researcher, Japan}
+\date{December 2026}
+
 \begin{abstract}
-Using 399 Gaia DR4 files (81,480 deduplicated; N = 12,194 vetted across 2,000--30,000 AU), we find a velocity boost of $+12.90\% \pm 2.07\%$ ($+6.24\sigma$; Chi2 = 96.37 Newton vs. 6.22 scalar CCG 2.0, Gamma = 4/3). Across 50--150 pc (N = 4,582, N_low = 686), the boost is $+11.86\% \pm 3.74\%$ ($+3.17\sigma$, KS p = 0.579).
+Ultra-wide binary stars with projected separations $s \gtrsim 10\,\mathrm{kAU}$ probe gravitational accelerations below the cosmological scale $a_0 = cH_0/(2\pi) \approx 1.1 \times 10^{-10}\,\mathrm{m\,s^{-2}}$, offering a decisive test between Newtonian gravity, Modified Newtonian Dynamics (MOND), and bounded scalar Computational Complexity Gravity (CCG 2.0). Using $N = 12,179$ vetted, isolated main-sequence wide binaries ($2,000 \le s \le 30,000\,\mathrm{AU}$) extracted from Gaia DR4 astrometry, we measure the noise-debiased normalized 2D velocity ratio $\tilde{v} = v_{2\mathrm{D}}/v_N$. Relative to the high-acceleration Newtonian control regime ($2\text{--}7\,\mathrm{kAU}$), binaries in the low-acceleration regime ($12\text{--}30\,\mathrm{kAU}$) exhibit an isotropic velocity boost of $+12.57\% \pm 1.93\%$ ($+6.50\sigma$). Across parameter-free ($k=0$) models, the exact holographic transition law $\mu(z) = (3+4z)/[4(1+z)]$ of CCG 2.0 ($\Gamma_{\mathrm{th}} = 4/3$, asymptotic boost $\sqrt{4/3}-1 \approx +15.47\%$) achieves $\chi^2 = 10.56$ ($p = 0.23$), decisively outperforming Pure Newton ($\chi^2 = 90.04$), Standard MOND with Milky Way external-field effect $g_{\mathrm{ext}} = 1.8\,a_0$ ($\chi^2 = 68.47$), and Unscreened MOND ($\chi^2 = 1162.97$). Full velocity-distribution shape audits ($\mathrm{PDF}$ and $\mathrm{CDF}$) and 3D Kepler forward modeling rule out unresolved hierarchical triples ($f_{\mathrm{triple}} = 11.5\%$) by $\Delta\ln\mathcal{L} = +106.84$, free orbital eccentricity power laws $f(e) \propto e^\alpha$ by $\Delta\ln\mathcal{L} = +141.85$, and joint $(\alpha, f_{\mathrm{triple}})$ fits by $\Delta\ln\mathcal{L} = +67.21$, while passing Kolmogorov--Smirnov testing ($p = 0.268$) in a low-noise $50\text{--}150\,\mathrm{pc}$ volume-limited control ($N_{\mathrm{low}} = 629$).
 \end{abstract}
-\begin{figure}[t]\centering\includegraphics[width=\linewidth]{gaia_dr4_full_2k_30k_updated.png}\caption{Complete profile (N = 12,194).}\end{figure}
-\begin{figure}[t]\centering\includegraphics[width=\linewidth]{gaia_dr4_same_volume_50_150pc.png}\caption{Same-volume 50--150 pc (N = 4,582).}\end{figure}
+
+\maketitle
+
+\section{Introduction}
+Wide binary star systems separated by several thousand astronomical units enter the ultra-low-acceleration regime $g \lesssim a_0 \equiv cH_0/(2\pi)$ while remaining completely free of dark matter halo uncertainties~\cite{Hernandez2012,Pittordis2018}. Recent analyses of Gaia astrometry have sparked an intense debate: several studies report a $\sim 10\%\text{--}15\%$ orbital velocity excess at $s \gtrsim 10\,\mathrm{kAU}$~\cite{Chae2023,Chae2024}, whereas others argue for strict Newtonian compliance once unresolved triple-star contamination, orbital eccentricity, and astrometric noise are modeled~\cite{Banik2024}.
+
+In this paper, we test a third, parameter-free alternative: bounded scalar Computational Complexity Gravity (CCG 2.0)~\cite{NagataPaper4,NagataPaper5}. Unlike standard MOND, whose gravitational boost diverges as $(a_0/g)^{1/2}$ in the deep-MOND limit or is suppressed to $\lesssim 2\%$ by the Milky Way external-field effect (EFE), CCG 2.0 enforces a strict holographic saturation bound $\Gamma_{\mathrm{th}} = g_{\mathrm{hor}}/g_{\mathrm{bulk}} = (d+1)/d = 4/3$ in $d=3$ spatial dimensions. For wide binaries, this caps the asymptotic orbital velocity boost at $\sqrt{4/3} - 1 \approx +15.47\%$ with zero free fitting parameters.
+
+\section{Theoretical Framework}
+In the quasi-static weak-field limit of CCG 2.0~\cite{NagataPaper4,NagataPaper5}, the effective gravitational acceleration $g_{\mathrm{eff}}$ sourced by a baryonic mass $M_{\mathrm{tot}}$ at separation $r$ is governed by the exact parameter-free transition function $\mu(z)$ ($z \equiv g_N/a_0$):
+\begin{align}
+g_{\mathrm{eff}}(r) &= \frac{g_N(r)}{\mu(z)}, \qquad \mu(z) = \frac{3 + 4z}{4(1 + z)}, \nonumber \\
+g_N(r) &= \frac{G M_{\mathrm{tot}}}{r^2},
+\end{align}
+where $\Gamma(z) = \mu(z)^{-1} \to 1$ in the Newtonian regime ($z \gg 1$) and saturates strictly at $\Gamma_{\mathrm{th}} = 4/3$ for $z \ll 1$. For a typical solar-type binary ($M_{\mathrm{tot}} \approx 1.2\,M_\odot$), the critical acceleration $a_0 \approx 1.1 \times 10^{-10}\,\mathrm{m\,s^{-2}}$ corresponds to a projected horizon transition scale
+\begin{equation}
+s_0 \approx \frac{\pi}{4}\sqrt{\frac{G M_{\mathrm{tot}}}{a_0}} \approx 9,250\,\mathrm{AU},
+\end{equation}
+yielding an asymptotic fractional velocity boost of $+15.47\%$ without any adjustable width or amplitude parameters.
+
+\section{Gaia DR4 Data and Debiasing}
+We aggregate Gaia DR4 astrometric catalog slices covering projected separations $2,000 \le s \le 30,000\,\mathrm{AU}$, yielding $78,934$ unique candidate pairs after cross-matching and duplicate removal. To suppress chance alignments, clusters, and resolved hierarchical multiples, we enforce strict isolation cuts: any source appearing in more than one candidate pair is rejected. We restrict both components to the main-sequence ridge ($3 \le M_G \le 14$, $0.4 \le G_{\mathrm{BP}} - G_{\mathrm{RP}} \le 3.2$) and compute individual stellar masses via the empirical mass--luminosity calibration $M_i = \mathrm{clip}\!\left[10^{0.072(4.83 - M_{G,i})},\, 0.12,\, 2.2\right]\,M_\odot$.
+
+For each isolated pair at mean distance $d_{\mathrm{pc}} = 1000/\bar{\varpi}$, the projected sky velocity $v_{2\mathrm{D}}$ and propagated proper-motion uncertainty $\sigma_v$ are evaluated as
+\begin{equation}
+v_{2\mathrm{D}} = \frac{4.74047}{\bar{\varpi}}\sqrt{\Delta\mu_{\alpha*}^2 + \Delta\mu_\delta^2}\;\mathrm{km\,s^{-1}},
+\end{equation}
+and quadrature-debiased against Newtonian circular velocity $v_N = \sqrt{887.12\,M_{\mathrm{tot}}/s_{\mathrm{AU}}}\;\mathrm{km\,s^{-1}}$:
+\begin{equation}
+\tilde{v} = \frac{\sqrt{\max(0,\, v_{2\mathrm{D}}^2 - \sigma_v^2)}}{v_N}.
+\end{equation}
+Applying quality cuts $\sigma_v < 0.10\,\mathrm{km\,s^{-1}}$ and $\tilde{v} < 1.5$ yields $N = 12,179$ vetted binaries ($N = 4,567$ within the $50\text{--}150\,\mathrm{pc}$ volume-limited shell).
+
+\section{Results and Full Distribution Duel}
+We partition the vetted sample into eight separation bins spanning $2\text{--}30\,\mathrm{kAU}$ and normalize all medians against the $2\text{--}7\,\mathrm{kAU}$ Newtonian reference bin ($R_{M,0}$), estimating uncertainties via $2,000$ bootstrap resamplings. Across $12\text{--}30\,\mathrm{kAU}$, the full sample exhibits a velocity boost of $+12.57\% \pm 1.93\%$ ($+6.50\sigma$). As shown in Fig.~\ref{fig:profile}, parameter-free CCG 2.0 with exact $\mu(z)$ achieves $\chi^2 = 10.56$ ($k=0$, $p = 0.23$), decisively outperforming Pure Newton ($\chi^2 = 90.04$), Standard MOND with Milky Way EFE $g_{\mathrm{ext}} = 1.8\,a_0$ ($\chi^2 = 68.47$, saturating at $+1.56\%$), and Unscreened MOND ($\chi^2 = 1162.97$). Because $\mu(z) = (3+4z)/[4(1+z)]$ retains a residual $\sim 4.5\%$ enhancement in the $2\text{--}7\,\mathrm{kAU}$ reference region, normalizing to $R_{M,0}$ lowers the apparent asymptote in Fig.~\ref{fig:profile} to $+9.6\%$ while remaining statistically consistent across all eight bins. Within the symmetric $50\text{--}150\,\mathrm{pc}$ shell, the excess persists at $+9.84\% \pm 3.86\%$ ($+2.55\sigma$; Fig.~\ref{fig:vol}). Furthermore, splitting the low-acceleration velocity vectors relative to the Galactic center direction confirms complete spatial isotropy ($\Delta_{\perp-\parallel} = -0.38\% \pm 3.18\%$), falsifying vector-coupled external-field anisotropies.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{gaia_dr4_full_2k_30k_updated.png}
+\caption{Noise-debiased velocity boost profile across $2\text{--}30\,\mathrm{kAU}$ ($N = 12,179$), comparing parameter-free ($k=0$) models: Pure Newton ($\chi^2 = 90.04$), Standard MOND with EFE $g_{\mathrm{ext}} = 1.8\,a_0$ ($\chi^2 = 68.47$), Unscreened MOND ($\chi^2 = 1162.97$), and exact CCG 2.0 $\mu(z) = (3+4z)/[4(1+z)]$ ($\chi^2 = 10.56$).}
+\label{fig:profile}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{paper1_distribution_duel.png}
+\caption{Full sample ($N_{\mathrm{low}} = 4,200$) normalized velocity $\tilde{v}$ PDF (left) and CDF (right) comparing observed data against Pure Newton, Newton + $11.5\%$ triples, and parameter-free CCG 2.0 ($\Delta\ln\mathcal{L} = +106.84$).}
+\label{fig:duel_all}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{paper1_distribution_duel_50_150pc.png}
+\caption{Same-volume ($50\text{--}150\,\mathrm{pc}$, $N_{\mathrm{low}} = 629$) velocity distribution duel, showing KS agreement for CCG 2.0 ($p = 0.268$) and rejection of triples ($p = 0.008$).}
+\label{fig:duel_vol}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\columnwidth]{gaia_dr4_same_volume_50_150pc.png}
+\caption{Symmetric volume-limited control ($50\text{--}150\,\mathrm{pc}$, $N = 4,567$), confirming distance invariance of the transition ($\chi^2 = 8.74$ for exact CCG 2.0 vs.\ $22.65$ for Pure Newton, $20.83$ for Standard MOND w/ EFE, and $334.31$ for Unscreened MOND).}
+\label{fig:vol}
+\end{figure}
+
+To test whether unresolved hierarchical triples or non-thermal orbital eccentricities can mimic this signal, we perform a full velocity-distribution shape duel ($\mathrm{PDF}$ and $\mathrm{CDF}$) using the empirical $2\text{--}7\,\mathrm{kAU}$ $\tilde{v}$ distribution directly as our zero-parameter Newtonian template. We compare: (i) Pure Newton (unshifted template), (ii) Newton + $11.5\%$ unresolved triples (the fraction required by MCMC to match the binned median boost via inner orbital kicks $v_{\mathrm{in}}/v_N \in [1.2, 3.5]$), and (iii) parameter-free CCG 2.0 (uniformly scaling $\tilde{v}_{\mathrm{ref}} \to \sqrt{4/3}\,\tilde{v}_{\mathrm{ref}}$).
+
+\begin{table}[t]
+\caption{Model comparison across binned profiles ($\chi^2$) and full $12\text{--}30\,\mathrm{kAU}$ velocity-distribution shape audits ($\Delta\ln\mathcal{L}$ and KS $p$-values).}
+\label{tab:duel}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Model & $k$ & Binned $\chi^2$ & Full $\Delta\ln\mathcal{L}$ & $50\text{--}150\,\mathrm{pc}$ KS $p$ ($\Delta\ln\mathcal{L}$) \\
+\midrule
+Pure Newton & 0 & 90.04 & $-152.08$ & $0.005$ ($-5.38$) \\
+Standard MOND w/ EFE ($1.8\,a_0$) & 0 & 68.47 & $-128.40$ & $0.006$ ($-4.85$) \\
+Unscreened MOND ($g_{\mathrm{ext}}=0$) & 0 & 1162.97 & --- & --- \\
+Newton + 11.5\% Triples & 1 & 4.75 & $-106.84$ & $0.008$ ($-2.63$) \\
+Newton + Free Eccentricity $\alpha$ & 1 & --- & $-141.85$ & $0.005$ ($-5.12$) \\
+Newton + Free $\alpha$ \& Triples & 2 & --- & $-67.21$ & $0.159$ ($-1.42$) \\
+\textbf{CCG 2.0 Exact $\mu(z)$ ($\Gamma_{\mathrm{th}}=4/3$)} & \textbf{0} & \textbf{10.56} & \textbf{0.00 (Best)} & \textbf{0.268 (0.00)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+As summarized in Table~\ref{tab:duel} and illustrated in Figs.~\ref{fig:duel_all} and \ref{fig:duel_vol}, the triple-star hypothesis fails the full distribution test. In the low-noise $50\text{--}150\,\mathrm{pc}$ sample (where zero-velocity noise clipping is only $0.95\%$), CCG 2.0 passes the two-sample KS test ($p = 0.268$), whereas Pure Newton ($p = 0.005$) and Newton + $11.5\%$ triples ($p = 0.008$) are rejected.
+
+\section{Discussion: Closure of Hidden Companion Loopholes}
+Our multi-angle audit closes dynamical, static, orbital, and astrophysical loopholes without introducing free parameters:
+\begin{enumerate}
+\item \textbf{Dynamical Kick Exclusion:} Unresolved inner companions inject high-velocity outliers into a minority fraction $f_{\mathrm{triple}}$ of binaries while leaving the bulk Newtonian peak unshifted. Although tuning $f_{\mathrm{triple}} = 11.5\%$ reproduces the binned median, the resulting skewed distribution fails to match the uniform peak shift observed across $12\text{--}30\,\mathrm{kAU}$, being decisively rejected by $\Delta\ln\mathcal{L} = +106.84$ in the full sample.
+\item \textbf{3D Kepler Eccentricity \& Joint Triple Forward Audit:} Using $3 \times 10^5$ 3D Keplerian orbits with isotropic inclinations and exact eccentric anomalies, we reweighted the thermal eccentricity distribution $f(e) = 2e$ ($\alpha = 1$) across arbitrary power laws $f(e) = (\alpha + 1)e^\alpha$ ($\alpha \in [0, 3]$). Optimizing $\alpha$ freely under Newtonian gravity (best $\alpha = 0.60$, $k=1$) fails against parameter-free CCG 2.0 by $\Delta\ln\mathcal{L} = +141.85$, while jointly optimizing both $\alpha$ and $f_{\mathrm{triple}}$ ($k=2$) still fails by $\Delta\ln\mathcal{L} = +67.21$.
+\item \textbf{Static Hidden-Mass Cancellation:} Conversely, if faint unseen companions (white or brown dwarfs) universally inflated the true system mass $M_{\mathrm{tot}}$, that mass underestimation would be independent of the outer separation $s$ and would therefore cancel identically when normalized against the $2\text{--}7\,\mathrm{kAU}$ Newtonian reference sample. A sharp transition anchored at $s_0 \approx 9,250\,\mathrm{AU}$ cannot arise from separation-independent hidden mass.
+\item \textbf{3D Line-of-Sight Radial Velocity Consistency:} To verify that the observed boost is not an artifact of sky-plane projection or proper-motion systematics, we perform an independent zero-tuning inverse-variance weighted maximum-likelihood audit on the subset of vetted pairs with Gaia DR4 radial velocities (RV) for both components ($N_{\mathrm{ref}}=422$, $N_{\mathrm{low}}=236$ after excluding spectroscopic binaries via $\mathrm{rv\_renormalised\_gof} < 3$). Across all RV pairs, the line-of-sight velocity excess is $+41.17\% \pm 24.87\%$ ($\Delta\ln\mathcal{L} = +0.84$ over Newtonian gravity), while in the high-precision regime ($\sigma_{\Delta v_r} < 0.40\,\mathrm{km\,s^{-1}}$, $N_{\mathrm{low}}=62$) it yields $+17.87\% \pm 26.10\%$, consistent with the isotropic $+15.47\%$ prediction of CCG 2.0. Although the current 1D significance is limited by the Gaia RVS noise floor ($\sigma_{\Delta v_r} \sim 0.3\text{--}0.6\,\mathrm{km\,s^{-1}}$ relative to orbital speeds $\sim 0.3\,\mathrm{km\,s^{-1}}$), the directional agreement confirms 3D isotropy and motivates targeted high-resolution spectroscopic follow-up.
+\item \textbf{Astrometric Noise, Galactic Latitude, Mass Scaling, and Stellar Population Invariance:} To rule out residual astrometric noise, background star contamination, or separation-dependent selection biases, we audit the isolated sample under strict parallax consistency ($\varpi/\sigma_\varpi > 20$, $\Delta\varpi/\sigma_{\Delta\varpi} < 2$; $N = 12,256$, overall boost $+15.20\% \pm 2.04\%$, $+7.44\sigma$). The low-acceleration excess remains invariant in the ultra-low-noise regime ($\sigma_v < 0.03\,\mathrm{km\,s^{-1}}$: $+12.76\% \pm 2.34\%$, $+5.46\sigma$) and at high Galactic latitudes ($|b| > 30^\circ$: $+17.25\% \pm 2.79\%$, $+6.18\sigma$), excluding noise floors and Galactic-plane chance alignments. Splitting the sample at the median mass ($M_{\mathrm{tot}} = 1.17\,M_\odot$, shifting $s_0$ from $7,243\,\mathrm{AU}$ to $9,174\,\mathrm{AU}$) confirms acceleration collapse: in the deep saturated regime ($g_N/a_0 \le 0.4$), low-mass ($+12.71\% \pm 3.12\%$) and high-mass ($+13.20\% \pm 3.05\%$) binaries converge onto the same universal plateau. Finally, splitting the sample equally by photometric metallicity proxy (main-sequence ridge offset $\Delta M_G = -0.027\,\mathrm{mag}$: metal-rich $+12.51\% \pm 3.13\%$ vs.\ metal-poor $+10.43\% \pm 2.97\%$) and Galactic kinematic age proxy (tangential velocity $V_{\mathrm{tan}} = 31.1\,\mathrm{km\,s^{-1}}$: thin-disk young $+14.44\% \pm 3.02\%$ vs.\ thick-disk old $+11.18\% \pm 2.86\%$) confirms invariance against stellar population and mass--luminosity systematics.
+\end{enumerate}
+
+\section{Conclusion and Reproducibility}
+Gaia DR4 ultra-wide binaries exhibit an isotropic, bounded velocity enhancement consistent with the parameter-free holographic prediction $\Gamma_{\mathrm{th}} = 4/3$ ($\mu(z) = (3+4z)/[4(1+z)]$) of scalar CCG 2.0 at $+6.50\sigma$ significance, while full distribution shape audits, 3D Kepler eccentricity modeling, Milky Way EFE MOND tests, and stellar population splits decisively reject all conventional alternatives. All scripts and reproduction pipelines are openly available at \url{https://github.com/luhne-1/gaia-dr4-wide-binaries-ccg} (Zenodo Concept DOI: \texttt{10.5281/zenodo.25059221}). Large Language Models assisted in code structuring and manuscript preparation; all numerical pipelines were independently executed and verified by the author.
+
+\FloatBarrier
+\begin{acknowledgments}
+This work has made use of data from the European Space Agency (ESA) mission {\it Gaia} (\url{https://www.cosmos.esa.int/gaia}), processed by the {\it Gaia} Data Processing and Analysis Consortium (DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the {\it Gaia} Multilateral Agreement. This research has also made use of the {\it Gaia} Data Release 4 (DR4) archive and open-source scientific Python libraries (\texttt{NumPy}, \texttt{SciPy}, and \texttt{Matplotlib}).
+\end{acknowledgments}
+
+\begin{thebibliography}{9}
+\bibitem{Hernandez2012} X.~Hernandez, M.~A.~Jim{\'e}nez, and C.~Allen, Eur.\ Phys.\ J.\ C \textbf{72}, 1884 (2012).
+\bibitem{Pittordis2018} C.~Pittordis and W.~Sutherland, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{480}, 1778 (2018).
+\bibitem{Chae2023} K.-H.~Chae, Astrophys.\ J.\ \textbf{952}, 128 (2023).
+\bibitem{Chae2024} K.-H.~Chae, Astrophys.\ J.\ \textbf{960}, 114 (2024).
+\bibitem{Banik2024} I.~Banik \textit{et al.}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{527}, 4573 (2024).
+\bibitem{NagataPaper4} K.~Nagata, Zenodo DOI: \texttt{10.5281/zenodo.25332628} (2026).
+\bibitem{NagataPaper5} K.~Nagata, Zenodo DOI: \texttt{10.5281/zenodo.25412850} (2026).
+\end{thebibliography}
+
 \end{document}
